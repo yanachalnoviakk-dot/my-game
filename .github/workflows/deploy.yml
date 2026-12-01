@@ -25,12 +25,20 @@ jobs:
       - name: Build
         run: cargo build --release --target wasm32-unknown-unknown
 
+      - name: Checkout Miniquad JS
+        uses: actions/checkout@v4
+        with:
+          repository: not-fl3/miniquad
+          path: miniquad-repo
+
       - name: Prepare Deployment Directory
         run: |
           mkdir -p ./deploy
           cp ./target/wasm32-unknown-unknown/release/my-game.wasm ./deploy/
           cp index.html ./deploy/
-          curl -L https://githubusercontent.com -o ./deploy/mq_js_bundle.js
+          cp ./miniquad-repo/js/gl.js ./deploy/mq_js_bundle.js
+
+
 
 
       - name: Deploy
